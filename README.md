@@ -39,6 +39,7 @@ If you chose your own domain, be sure to update this command before running it.
 Your mail client and browser would complain about a hostname mismatch. Generate your own with [mkcert](https://github.com/FiloSottile/mkcert):
 
 ```bash
+mkdir certs
 mkcert -install
 mkcert -cert-file certs/teacher.pem -key-file certs/teacher-key.pem mail.teacher.com teacher.com localhost
 chmod 644 certs/teacher-key.pem   # Kirin runs as UID 1000 and must be able to read it
@@ -46,7 +47,7 @@ chmod 644 certs/teacher-key.pem   # Kirin runs as UID 1000 and must be able to r
 
 `mkcert -install` makes your own machine trust the certificate.
 
-## 4. Edit `docker-compose.yml`
+## 4. Edit `docker-compose.yml` (optional)
 
 In the `zonemta` service, add these two lines to the end of the `environment:` block:
 
